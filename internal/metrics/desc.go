@@ -5,6 +5,10 @@ import "github.com/prometheus/client_golang/prometheus"
 var (
 	Up = prometheus.NewDesc("svm_up", "SolusVM 2 API reachable via GET /account", nil, nil)
 
+	CredentialCheck = prometheus.NewDesc("svm_credential_check",
+		"SolusVM 2 credential check: 1 ok, 0 failed, -1 unknown (check=api_token|admin_access)",
+		[]string{"check", "reason"}, nil)
+
 	ComputeResourceUp = prometheus.NewDesc("svm_compute_resource_up",
 		"Compute resource active and not locked",
 		[]string{"compute_resource_id", "location_id", "name"}, nil)

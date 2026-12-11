@@ -31,6 +31,7 @@ func main() {
 		refreshInventory = flag.Duration("refresh-inventory", 30*time.Second, "inventory refresh interval")
 		refreshCapacity  = flag.Duration("refresh-capacity", 60*time.Second, "capacity refresh interval")
 		refreshGuest     = flag.Duration("refresh-guest", 45*time.Second, "guest metrics refresh interval")
+		refreshCreds     = flag.Duration("refresh-credentials", 5*time.Minute, "API token credential check interval")
 		guestConcurrency = flag.Int("guest-concurrency", 8, "max concurrent usage requests")
 		guestTimeout     = flag.Duration("guest-timeout", 25*time.Second, "per-guest usage timeout")
 		onlyNamePrefix   = flag.String("only-name-prefix", "NR-", "only scrape servers with this name prefix")
@@ -58,6 +59,7 @@ func main() {
 	invCol := collect.NewInventoryCollector(client, *onlyNamePrefix)
 	capCol := collect.NewCapacityCollector(client)
 	guestCol := collect.NewGuestCollector(client, *guestConcurrency, *guestTimeout, *onlyNamePrefix)
+	credCol := collect.NewCredentialChecker(*svmURL, token, *insecureSkipTLS)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -100,9 +102,16 @@ func main() {
 		mergeSnapshot(snap, "guest", families)
 	}
 
+	runCredentials := func() {
+		mergeSnapshot(snap, "credentials", credCol.Collect(ctx))
+	}
+
 	runInventory()
 	runCapacity()
 	runGuest()
+	runCredentials()
+
+	go ticker(ctx, *refreshCreds, runCredentials)
 
 	go ticker(ctx, *refreshInventory, runInventory)
 	go ticker(ctx, *refreshCapacity, runCapacity)

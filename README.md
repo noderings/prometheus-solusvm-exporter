@@ -55,6 +55,7 @@ scrape_configs:
 | `--refresh-inventory` | | `30s` | Inventory refresh interval |
 | `--refresh-capacity` | | `60s` | Capacity refresh interval |
 | `--refresh-guest` | | `45s` | Guest metrics refresh interval |
+| `--refresh-credentials` | | `5m` | API token credential check interval (see [Credentials](#credentials)) |
 | `--guest-concurrency` | | `8` | Maximum concurrent usage requests |
 | `--guest-timeout` | | `25s` | Timeout for each guest usage request |
 | `--only-name-prefix` | | `NR-` | Only export per-guest series for servers whose name starts with this prefix (case-insensitive). Set it to `""` to export every guest. |
@@ -97,6 +98,17 @@ scrape_configs:
 | `svm_memory_usage_bytes` | `name`, `server_id`, `uuid` | Memory used |
 | `svm_disk_read_bytes` / `svm_disk_write_bytes` | `name`, `server_id`, `uuid` | Disk throughput (gauge, as reported by SolusVM) |
 | `svm_network_receive_bytes` / `svm_network_transmit_bytes` | `name`, `server_id`, `uuid` | Network throughput (gauge, as reported by SolusVM) |
+
+### Credentials
+
+`svm_credential_check{check, reason}` reports whether the agent's API token works. Value `1` is ok, `0` is a failure, `-1` is unknown (rate limited or unreachable).
+
+| `check` | Call | Fails when |
+|---------|------|------------|
+| `api_token` | `GET /api/v1/account` | the token is rejected (`unauthorized`, `forbidden`) or missing |
+| `admin_access` | `GET /api/v1/users` | the token works but is not an Admin token (`not_admin`). NodeRings creates users, projects and servers, which a client-role token cannot. |
+
+The token never appears in labels or logs.
 
 ### Exporter
 
