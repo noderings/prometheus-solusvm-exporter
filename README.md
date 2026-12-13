@@ -1,5 +1,8 @@
 # prometheus-solusvm-exporter
 
+[![Build image](https://github.com/noderings/prometheus-solusvm-exporter/actions/workflows/build-image.yaml/badge.svg)](https://github.com/noderings/prometheus-solusvm-exporter/actions/workflows/build-image.yaml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/noderings/prometheus-solusvm-exporter/blob/main/LICENSE)
+
 A [Prometheus](https://prometheus.io/) exporter for [SolusVM 2](https://www.solusvm.com/). It reads compute resources, capacity and guest usage from the SolusVM 2 Admin API and exposes them as `svm_*` metrics.
 
 It was built for [NodeRings](https://noderings.com/), but it works with any SolusVM 2 management node.
@@ -129,6 +132,12 @@ make docker-push IMG=registry.example.com/you/prometheus-solusvm-exporter TAG=de
 ```
 
 Requires Go 1.25+. Pushes to `main` build and publish the container image through GitHub Actions.
+
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- Docs: [docs.noderings.com](https://docs.noderings.com)
+- For providers: [noderings.com/for-providers/solusvm](https://noderings.com/for-providers/solusvm)
 
 ## License
 
