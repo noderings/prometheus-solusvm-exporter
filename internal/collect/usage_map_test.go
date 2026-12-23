@@ -5,8 +5,9 @@ import (
 	"math"
 	"testing"
 
-	"github.com/noderings/prometheus-solusvm-exporter/internal/collect"
 	dto "github.com/prometheus/client_model/go"
+
+	"github.com/noderings/prometheus-solusvm-exporter/internal/collect"
 )
 
 func familyValue(f *dto.MetricFamily) float64 {

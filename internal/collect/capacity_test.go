@@ -70,7 +70,7 @@ func TestCapacityCollector_UnlimitedEmitsInf(t *testing.T) {
 }
 
 func TestCapacityCollector_FiniteLimits(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		resp := map[string]any{
 			"data": []map[string]any{
 				{

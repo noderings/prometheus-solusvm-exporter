@@ -14,13 +14,14 @@ import (
 	"syscall"
 	"time"
 
+	dto "github.com/prometheus/client_model/go"
+	"github.com/rs/zerolog"
+	"github.com/rs/zerolog/log"
+
 	"github.com/noderings/prometheus-solusvm-exporter/internal/cache"
 	"github.com/noderings/prometheus-solusvm-exporter/internal/collect"
 	svmhttp "github.com/noderings/prometheus-solusvm-exporter/internal/http"
 	"github.com/noderings/prometheus-solusvm-exporter/internal/svmclient"
-	dto "github.com/prometheus/client_model/go"
-	"github.com/rs/zerolog"
-	"github.com/rs/zerolog/log"
 )
 
 func main() {
@@ -150,7 +151,7 @@ func main() {
 
 func resolveToken(tokenFile string) (string, error) {
 	if tokenFile != "" {
-		data, err := os.ReadFile(tokenFile)
+		data, err := os.ReadFile(tokenFile) //nolint:gosec // G304: the operator chooses the token file with a flag
 		if err != nil {
 			return "", fmt.Errorf("read token file: %w", err)
 		}

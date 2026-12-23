@@ -6,8 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
 	dto "github.com/prometheus/client_model/go"
+
+	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
 )
 
 func mapFloat(m map[string]any, keys ...string) (float64, bool) {

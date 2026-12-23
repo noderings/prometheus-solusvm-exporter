@@ -6,10 +6,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
-	"github.com/noderings/prometheus-solusvm-exporter/internal/svmclient"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/rs/zerolog/log"
+
+	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
+	"github.com/noderings/prometheus-solusvm-exporter/internal/svmclient"
 )
 
 type CapacityCollector struct {

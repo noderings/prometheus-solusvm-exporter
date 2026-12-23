@@ -116,7 +116,7 @@ func TestInventoryCollector_EmitsOnlyNRServerInfo(t *testing.T) {
 				t.Fatalf("svm_up want 1")
 			}
 		case "svm_guest_up":
-			guestUp += 1
+			guestUp++
 		}
 	}
 	if len(infoNames) != 2 {

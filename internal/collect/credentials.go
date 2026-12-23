@@ -8,9 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/rs/zerolog/log"
+
+	"github.com/noderings/prometheus-solusvm-exporter/internal/metrics"
 )
 
 // Credential check names (the "check" label of svm_credential_check).
@@ -59,7 +60,7 @@ type CredentialChecker struct {
 func NewCredentialChecker(baseURL, token string, insecureSkipTLS bool) *CredentialChecker {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	if insecureSkipTLS {
-		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec
+		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec // G402: opt-in --insecure-skip-tls flag for panels with self-signed certificates
 	}
 	return &CredentialChecker{
 		baseURL:    strings.TrimRight(baseURL, "/"),

@@ -7,9 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	dto "github.com/prometheus/client_model/go"
+
 	"github.com/noderings/prometheus-solusvm-exporter/internal/cache"
 	svmhttp "github.com/noderings/prometheus-solusvm-exporter/internal/http"
-	dto "github.com/prometheus/client_model/go"
 )
 
 func TestMetricsHandler_NoHTTPClient(t *testing.T) {
@@ -34,7 +35,7 @@ func TestMetricsHandler_NoHTTPClient(t *testing.T) {
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 
-	resp, err := http.Get(srv.URL + "/metrics")
+	resp, err := httpGet(t, srv.URL+"/metrics")
 	if err != nil {
 		t.Fatalf("GET /metrics: %v", err)
 	}
@@ -64,7 +65,7 @@ func TestHealthzHandler(t *testing.T) {
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 
-	resp, err := http.Get(srv.URL + "/healthz")
+	resp, err := httpGet(t, srv.URL+"/healthz")
 	if err != nil {
 		t.Fatalf("GET /healthz: %v", err)
 	}
@@ -73,4 +74,14 @@ func TestHealthzHandler(t *testing.T) {
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("expected 200, got %d", resp.StatusCode)
 	}
+}
+
+// httpGet sends a GET request bound to the test's context.
+func httpGet(t *testing.T, url string) (*http.Response, error) {
+	t.Helper()
+	req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	return http.DefaultClient.Do(req)
 }
